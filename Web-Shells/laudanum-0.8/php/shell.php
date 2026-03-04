@@ -348,7 +348,7 @@ if (!$_SESSION['authenticated']) {
       echo "  <p>Please login:</p>\n";
   ?>
 
-  <p>Username: <input name="username" type="text" value="<?php echo $username
+  <p>Username: <input name="username" type="text" value="<?php echo htmlentities($username, ENT_QUOTES)
   ?>"></p>
 
   <p>Password: <input name="password" type="password"></p>
@@ -364,15 +364,7 @@ if (!$_SESSION['authenticated']) {
 <fieldset>
   <legend>Current Working Directory: <code><?php
      echo  htmlspecialchars($_SESSION['cwd'], ENT_COMPAT, 'UTF-8');
-    ?></code></legend>
-
-
-<div id="terminal">
-<textarea name="output" readonly="readonly" cols="<?php echo $columns ?>" rows="<?php echo $rows ?>">
-<?php
-$lines = substr_count($_SESSION['output'], "\n");
-$padding = str_repeat("\n", max(0, $rows+1 - $lines));
-echo rtrim($padding . $_SESSION['output']);
+    ?>
 ?>
 </textarea>
 <p id="prompt">
@@ -383,7 +375,7 @@ echo rtrim($padding . $_SESSION['output']);
 
 <p>
   <span style="float: right">Size: <input type="text" name="rows" size="2"
-  maxlength="3" value="<?php echo $rows ?>"> &times; <input type="text"
+  maxlength="3" value="<?php echo htmlentities($rows, ENT_QUOTES) ?>"> &times; <input type="text"
   name="columns" size="2" maxlength="3" value="<?php echo $columns
   ?>"></span>
   
